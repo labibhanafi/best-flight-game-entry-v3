@@ -102,7 +102,9 @@ function updateCamera(dt) {
   const rz = Math.sin(hRad);
   const dist = shotCamera ? shotCamera.dist : 19;
   const height = shotCamera ? shotCamera.height : 2.2;
-  const lateral = shotCamera ? shotCamera.lateral : 1.2;
+  // Default chase sits slightly off-axis (3.5 m) so the plane reads as a
+  // plane in live play, not a red disc seen straight down its tail.
+  const lateral = shotCamera ? shotCamera.lateral : 3.5;
   const tx = flight.x - fx * dist + rx * lateral;
   const ty = flight.y + height;
   const tz = flight.z - fz * dist + rz * lateral;
